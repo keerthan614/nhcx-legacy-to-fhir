@@ -1,4 +1,4 @@
-<![CDATA[# 🏥 NHCX Legacy Data → FHIR R4 Converter
+# 🏥 NHCX Legacy Data → FHIR R4 Converter
 
 > **Open-source microservice** that converts legacy healthcare data (Excel, JSON, SQL dumps, HL7 v2) into **NHCX-compliant FHIR R4 bundles** for seamless integration with India's National Health Claims Exchange.
 
@@ -140,4 +140,3 @@ MIT License — Built for the NHA NHCX Hackathon (PS-01)
 ---
 
 **Author:** Keerthan Reddy | **Participant ID:** NHA_304460
-]]>
