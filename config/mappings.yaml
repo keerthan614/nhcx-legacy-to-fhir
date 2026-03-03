@@ -1,0 +1,113 @@
+# Master Configuration for NHCX FHIR Converter
+# This file drives the entire mapping process - edit this to adapt to new legacy systems
+
+# Default provider organization details
+provider:
+  name: "Sample Hospital"
+  identifier: "facilityX@hcx"
+  type: "prov"
+  address:
+    city: "Delhi"
+    state: "Delhi"
+    country: "IN"
+
+# Default insurer details (can be overridden per record)
+insurer:
+  name: "National Insurance Company"
+  identifier: "PYR58@hcx"
+  type: "ins"
+
+# NHCX ecosystem identifiers
+nhcx:
+  hcx_sender_code: "facilityX@hcx"
+  hcx_recipient_code: "PYR58@hcx"
+
+# FHIR Profile URLs (NRCeS)
+profiles:
+  patient: "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Patient"
+  organization: "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Organization"
+  coverage: "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Coverage"
+  coverageEligibilityRequest: "https://nrces.in/ndhm/fhir/r4/StructureDefinition/CoverageEligibilityRequest"
+  coverageEligibilityRequestBundle: "https://nrces.in/ndhm/fhir/r4/StructureDefinition/CoverageEligibilityRequestBundle"
+  claim: "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Claim"
+  claimBundle: "https://nrces.in/ndhm/fhir/r4/StructureDefinition/ClaimBundle"
+  condition: "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Condition"
+  procedure: "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Procedure"
+  encounter: "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Encounter"
+  practitioner: "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Practitioner"
+  communicationRequest: "https://nrces.in/ndhm/fhir/r4/StructureDefinition/CommunicationRequest"
+
+# Coding systems
+codingSystems:
+  snomed: "http://snomed.info/sct"
+  icd10: "http://hl7.org/fhir/sid/icd-10"
+  loinc: "http://loinc.org"
+  hcx: "https://hcx.org"
+  abdm: "https://ndhm.gov.in"
+
+# Field mapping templates for different source formats
+# Each format maps source column names to intermediate schema fields
+sourceFormats:
+  sample1_claims:
+    description: "Eye hospital claims data (Sample 1)"
+    fieldMap:
+      claimId: "Claim no"
+      procedureDesc: "Procedure desc"
+      surgeryType: "Surgery type"
+      surgeryProcedure: "Surgery Procedure"
+      eyeOperated: "Eye operated"
+      otMaterials: "OT Materials Used"
+      diagnosis: "Diagnosis"
+      preOpDiagnosis: "Pre-op diagnosis"
+      postOpDiagnosis: "Post-op diagnosis"
+      primaryCondition: "Primary condition"
+      billAmount: "Bill Amount"
+      claimApprovedAmount: "Claim Approved amount"
+      settledAmount: "Settled amount"
+      insuranceId: "insurance_id"
+      patientId: "patient_id"
+
+  sample2_demographics:
+    description: "Patient demographic details (Sample 2)"
+    fieldMap:
+      uhid: "UHID"
+      firstName: "Firstname"
+      middleName: "MiddleName"
+      lastName: "LastName"
+      gender: "Gender"
+      dob: "DateOfBirth"
+      mobile: "MobileNo"
+      email: "EMail"
+      address: "LAddress_Line1"
+      area: "LArea"
+      state: "LState"
+      maritalStatus: "MaritalStatus"
+
+  sample2_insurance:
+    description: "Insurance data (Sample 2)"
+    fieldMap:
+      uhid: "UHID"
+      episodeNo: "Episode No"
+      policyHolder: "Policy Holder Name"
+      policyNo: "Policy No"
+      policyType: "Policy Type"
+      insuranceCompany: "Insurance company"
+      tpaName: "TPA Name"
+      claimNo: "Claim No"
+      provisionalDiagnosis: "Provisional Diagnosis"
+      finalDiagnosis: "Final Diagnosis"
+      insuranceAmount: "Insurance amount"
+      claimAmount: "Claim amount"
+
+  sample4_sql:
+    description: "HMIS SQL database dump (Sample 4)"
+    tables:
+      patients: "patient_master"
+      encounters: "encounter_master"
+      billing: "billing"
+      policies: "policies"
+      medications: "medication"
+      procedures: "procedures"
+      labs: "lab_order_master"
+      imaging: "images"
+      devices: "device_master"

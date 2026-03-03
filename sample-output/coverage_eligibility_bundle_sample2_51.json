@@ -1,0 +1,203 @@
+{
+  "resourceType": "Bundle",
+  "id": "ccf274e9-a435-4303-8fbd-8b19bb3450d2",
+  "meta": {
+    "lastUpdated": "2026-02-26T14:24:02.320Z",
+    "profile": [
+      "https://nrces.in/ndhm/fhir/r4/StructureDefinition/CoverageEligibilityRequestBundle"
+    ]
+  },
+  "identifier": {
+    "system": "https://hospital.example.org/bundles",
+    "value": "ccf274e9-a435-4303-8fbd-8b19bb3450d2"
+  },
+  "type": "collection",
+  "timestamp": "2026-02-26T14:24:02.320Z",
+  "entry": [
+    {
+      "fullUrl": "CoverageEligibilityRequest/eligibility-req-f2147377-988e-47f9-8c6b-204eca5e1794",
+      "resource": {
+        "resourceType": "CoverageEligibilityRequest",
+        "id": "eligibility-req-f2147377-988e-47f9-8c6b-204eca5e1794",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/CoverageEligibilityRequest"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://hospital.example.org/eligibility-requests",
+            "value": "eligibility-req-f2147377-988e-47f9-8c6b-204eca5e1794"
+          }
+        ],
+        "status": "active",
+        "purpose": [
+          "validation",
+          "benefits"
+        ],
+        "patient": {
+          "reference": "Patient/patient-UHID0001"
+        },
+        "created": "2026-02-26",
+        "insurer": {
+          "reference": "Organization/insurer-icici-lombard"
+        },
+        "provider": {
+          "reference": "Organization/provider-org"
+        },
+        "insurance": [
+          {
+            "coverage": {
+              "reference": "Coverage/coverage-POL10001"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "Patient/patient-UHID0001",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "patient-UHID0001",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Patient"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR",
+                  "display": "Medical Record Number"
+                }
+              ]
+            },
+            "system": "https://hospital.example.org/patients",
+            "value": "UHID0001"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "given": [
+              "Rahul"
+            ],
+            "family": "Sharma"
+          }
+        ],
+        "gender": "unknown",
+        "telecom": []
+      }
+    },
+    {
+      "fullUrl": "Coverage/coverage-POL10001",
+      "resource": {
+        "resourceType": "Coverage",
+        "id": "coverage-POL10001",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Coverage"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://hospital.example.org/coverage",
+            "value": "POL10001"
+          }
+        ],
+        "status": "active",
+        "type": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+              "code": "HIP",
+              "display": "health insurance plan policy"
+            }
+          ]
+        },
+        "beneficiary": {
+          "reference": "Patient/patient-UHID0001"
+        },
+        "relationship": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/subscriber-relationship",
+              "code": "self",
+              "display": "Self"
+            }
+          ]
+        },
+        "payor": [
+          {
+            "reference": "Organization/insurer-icici-lombard"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "Organization/provider-org",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "provider-org",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Organization"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://facility.ndhm.gov.in",
+            "value": "facilityX@hcx"
+          }
+        ],
+        "active": true,
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/organization-type",
+                "code": "prov",
+                "display": "Healthcare Provider"
+              }
+            ]
+          }
+        ],
+        "name": "Sample Hospital"
+      }
+    },
+    {
+      "fullUrl": "Organization/insurer-icici-lombard",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "insurer-icici-lombard",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/Organization"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "http://irdai.gov.in/insurers",
+            "value": "PYR58@hcx"
+          }
+        ],
+        "active": true,
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/organization-type",
+                "code": "ins",
+                "display": "Insurance Company"
+              }
+            ]
+          }
+        ],
+        "name": "ICICI Lombard"
+      }
+    }
+  ]
+}
